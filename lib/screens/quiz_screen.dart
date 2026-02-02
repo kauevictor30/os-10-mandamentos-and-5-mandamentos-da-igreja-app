@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/quiz_provider.dart';
-import '../models/commandment.dart';
-import '../data/commandments_data.dart';
 
 class QuizScreen extends StatelessWidget {
   const QuizScreen({super.key});
@@ -54,9 +52,7 @@ class QuizScreen extends StatelessWidget {
           }
 
           final currentQuestion = quizProvider.currentQuestion;
-
-          // Generate options: correct answer + 3 random wrong answers
-          final options = _generateOptions(currentQuestion);
+          final options = currentQuestion.allOptions;
 
           return Padding(
             padding: const EdgeInsets.all(24.0),
@@ -80,7 +76,7 @@ class QuizScreen extends StatelessWidget {
                 ),
                 const Spacer(),
                 Text(
-                  'Qual é o ${currentQuestion.romanNumeral} mandamento?',
+                  currentQuestion.question,
                   style: Theme.of(context).textTheme.headlineSmall,
                   textAlign: TextAlign.center,
                 ),
@@ -98,7 +94,8 @@ class QuizScreen extends StatelessWidget {
                         alignment: Alignment.centerLeft,
                       ),
                       onPressed: () {
-                        final isCorrect = option.id == currentQuestion.id;
+                        final isCorrect =
+                            option == currentQuestion.correctAnswer;
                         if (!isCorrect) {
                           ScaffoldMessenger.of(context).showSnackBar(
                             const SnackBar(
@@ -120,10 +117,7 @@ class QuizScreen extends StatelessWidget {
                         }
                         quizProvider.answerQuestion(isCorrect);
                       },
-                      child: Text(
-                        option.shortText,
-                        style: const TextStyle(fontSize: 16),
-                      ),
+                      child: Text(option, style: const TextStyle(fontSize: 16)),
                     ),
                   ),
                 ),
@@ -134,15 +128,5 @@ class QuizScreen extends StatelessWidget {
         },
       ),
     );
-  }
-
-  List<Commandment> _generateOptions(Commandment correct) {
-    final all = List<Commandment>.from(commandmentsData);
-    all.removeWhere((c) => c.id == correct.id);
-    all.shuffle();
-    final options = all.take(3).toList();
-    options.add(correct);
-    options.shuffle();
-    return options;
   }
 }

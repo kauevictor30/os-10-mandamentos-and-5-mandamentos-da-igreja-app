@@ -1,12 +1,12 @@
 import 'package:flutter/foundation.dart';
-import '../models/commandment.dart';
+import '../models/quiz_question.dart';
 import '../data/commandments_data.dart';
 
 class QuizProvider with ChangeNotifier {
   int _currentQuestionIndex = 0;
   int _score = 0;
   bool _isCompleted = false;
-  List<Commandment> _questions = [];
+  List<QuizQuestion> _questions = [];
 
   QuizProvider() {
     _loadQuestions();
@@ -15,14 +15,12 @@ class QuizProvider with ChangeNotifier {
   int get currentQuestionIndex => _currentQuestionIndex;
   int get score => _score;
   bool get isCompleted => _isCompleted;
-  List<Commandment> get questions => _questions;
-  Commandment get currentQuestion => _questions[_currentQuestionIndex];
+  List<QuizQuestion> get questions => _questions;
+  QuizQuestion get currentQuestion => _questions[_currentQuestionIndex];
   int get totalQuestions => _questions.length;
 
   void _loadQuestions() {
-    // For simplicity, we use the commandments as questions.
-    // In a more complex app, we might shuffle or pick a subset.
-    _questions = List.from(commandmentsData);
+    _questions = List.from(churchQuizQuestions);
     _questions.shuffle();
     notifyListeners();
   }
@@ -46,10 +44,5 @@ class QuizProvider with ChangeNotifier {
     _isCompleted = false;
     _questions.shuffle();
     notifyListeners();
-  }
-
-  // Helper to check if a selected roman numeral matches the current question text (or vice versa)
-  bool checkAnswer(Commandment selected, Commandment correct) {
-    return selected.id == correct.id;
   }
 }

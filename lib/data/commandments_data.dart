@@ -1,4 +1,5 @@
 import '../models/commandment.dart';
+import '../models/quiz_question.dart';
 
 const List<Commandment> commandmentsData = [
   Commandment(
@@ -86,5 +87,72 @@ const List<Commandment> commandmentsData = [
         '...nem o seu servo, nem a sua serva, nem o seu boi, nem o seu jumento, nem coisa alguma do teu próximo.',
     reflection:
         'A inveja e a ganância destroem a paz interior e a harmonia social. Devemos nos alegrar com o bem do próximo e confiar na providência divina, desapegando-nos do desejo desordenado de possuir.',
+  ),
+];
+
+const List<Commandment> churchCommandments = [
+  Commandment(
+    id: 101,
+    romanNumeral: 'I',
+    shortText: 'Participar da missa inteira nos domingos e festas.',
+    fullText:
+        'Participar da missa inteira nos domingos e outras festas de guarda.',
+    reflection:
+        'A Eucaristia é o centro da vida cristã. Participar da Missa aos domingos e dias santos é um compromisso de amor com Deus e com a comunidade.',
+  ),
+  Commandment(
+    id: 102,
+    romanNumeral: 'II',
+    shortText: 'Confessar-se ao menos uma vez por ano.',
+    fullText: 'Confessar-se ao menos uma vez por ano.',
+    reflection:
+        'O sacramento da Reconciliação nos devolve a graça de Deus perdida pelo pecado. É um encontro com a misericórdia do Pai.',
+  ),
+  Commandment(
+    id: 103,
+    romanNumeral: 'III',
+    shortText: 'Comungar ao menos pela Páscoa.',
+    fullText: 'Comungar ao menos pela Páscoa da Ressurreição.',
+    reflection:
+        'Receber o Corpo e Sangue de Cristo é essencial para nossa vida espiritual, especialmente no tempo pascal, centro do ano litúrgico.',
+  ),
+  Commandment(
+    id: 104,
+    romanNumeral: 'IV',
+    shortText: 'Jejuar e abster-se de carne quando mandado.',
+    fullText: 'Jejuar e abster-se de carne, quando manda a Santa Mãe Igreja.',
+    reflection:
+        'A penitência nos ajuda a dominar nossos instintos e a nos unirmos à Paixão de Cristo. O jejum e a abstinência são formas de oração com o corpo.',
+  ),
+  Commandment(
+    id: 105,
+    romanNumeral: 'V',
+    shortText: 'Atender às necessidades materiais da Igreja.',
+    fullText: 'Atender às necessidades materiais da Igreja (Dízimo).',
+    reflection:
+        'Somos responsáveis por manter o culto, as obras de apostolado e de caridade da Igreja, bem como o sustento dos seus ministros.',
+  ),
+];
+
+const List<QuizQuestion> churchQuizQuestions = [
+  QuizQuestion(
+    question: 'Quantas vezes a Igreja manda confessar-se, no mínimo?',
+    correctAnswer: 'Uma vez por ano',
+    wrongAnswers: ['Toda semana', 'A cada 2 anos'],
+  ),
+  QuizQuestion(
+    question: 'Em qual época é obrigatório comungar?',
+    correctAnswer: 'Pela Páscoa da Ressurreição',
+    wrongAnswers: ['No Natal', 'Na Quaresma'],
+  ),
+  QuizQuestion(
+    question: 'Qual é o mandamento sobre a Missa?',
+    correctAnswer: 'Participar inteira aos Domingos',
+    wrongAnswers: ['Ir quando der vontade', 'Assistir pela TV'],
+  ),
+  QuizQuestion(
+    question: 'O que devemos fazer nos dias de jejum obrigatório?',
+    correctAnswer: 'Abster-se de carne',
+    wrongAnswers: ['Não beber água', 'Comer apenas peixe'],
   ),
 ];
